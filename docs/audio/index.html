@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
+  <title>Audio → Drive</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body><div style="position:fixed;top:0;left:0;width:100%;height:26px;line-height:26px;background:#123b40;color:#fff;text-align:center;font:600 12px/26px Arial;z-index:99999">DEMONSTRAÇÃO &nbsp; · &nbsp; Dados fictícios &nbsp; · &nbsp; Integrações simuladas</div><style>html{padding-top:26px;box-sizing:border-box}body{max-height:calc(100vh - 26px)}#root,.app-wrapper{max-height:calc(100vh - 26px)}</style><script src="demo.js"></script>
+  <div class="app">
+
+    <!-- STEP 1: Upload / Record -->
+    <section id="stepUpload" class="step active">
+      <div class="logo">
+        <span class="logo-icon">◎</span>
+        <span class="logo-text">Audio Drive</span>
+      </div>
+      <p class="tagline">Grave ou envie um áudio — transcrição instantânea</p>
+
+      <div class="card">
+        <div class="drop-zone" id="dropZone">
+          <input type="file" id="fileInput" accept="audio/*" />
+          <div class="drop-content">
+            <div class="drop-icon">🎵</div>
+            <p class="drop-label">Soltar áudio aqui</p>
+            <p class="drop-hint">ou toque para selecionar · MP3, M4A, WAV, OGG</p>
+          </div>
+        </div>
+
+        <div class="separator"><span>ou</span></div>
+
+        <button class="btn-record" id="recordBtn">
+          <span class="rec-dot"></span>
+          Gravar voz
+        </button>
+
+        <div class="recording-bar" id="recordingBar" hidden>
+          <span class="rec-dot pulse"></span>
+          <span class="rec-timer" id="recTimer">0:00</span>
+          <button class="btn-stop-rec" id="stopBtn">■ Parar</button>
+        </div>
+
+        <div class="file-pill" id="filePill" hidden>
+          <span class="pill-icon">🎙</span>
+          <span class="pill-name" id="pillName"></span>
+          <span class="pill-size" id="pillSize"></span>
+          <button class="pill-clear" id="clearBtn">✕</button>
+        </div>
+      </div>
+
+      <button class="btn-primary" id="transcribeBtn" disabled>
+        <span class="btn-label">Transcrever</span>
+        <span class="btn-arrow">→</span>
+      </button>
+    </section>
+
+    <!-- LOADING -->
+    <section id="stepLoading" class="step" hidden>
+      <div class="loading-ring"></div>
+      <p class="loading-label" id="loadingLabel">Enviando áudio...</p>
+    </section>
+
+    <!-- STEP 2: Review -->
+    <section id="stepReview" class="step" hidden>
+      <div class="review-header">
+        <button class="btn-back" id="backBtn">← Voltar</button>
+        <div class="review-title">Revisar transcrição</div>
+      </div>
+
+      <div class="card review-card">
+        <label class="field-label">Nome do arquivo</label>
+        <input class="filename-input" id="filenameInput" type="text" />
+
+        <label class="field-label" style="margin-top:16px">Transcrição</label>
+        <textarea class="text-area" id="reviewText"></textarea>
+      </div>
+
+      <button class="btn-primary btn-save" id="saveBtn">
+        <span class="btn-label">Salvar no Google Drive</span>
+        <span class="btn-arrow">↑</span>
+      </button>
+    </section>
+
+    <!-- SUCCESS -->
+    <section id="stepSuccess" class="step" hidden>
+      <div class="success-icon">✓</div>
+      <h2 class="success-title">Salvo!</h2>
+      <p class="success-file" id="successFile"></p>
+      <a class="btn-drive" id="driveLink" target="_blank" rel="noopener">Abrir no Google Drive</a>
+      <button class="btn-ghost" id="newBtn">Novo áudio</button>
+    </section>
+
+    <!-- ERROR -->
+    <section id="stepError" class="step" hidden>
+      <div class="error-icon">✕</div>
+      <p class="error-msg" id="errorMsg"></p>
+      <button class="btn-ghost" id="retryBtn">Tentar novamente</button>
+    </section>
+
+  </div>
+  <script src="app.js"></script>
+<script>
+function example(){
+  setFile(new File(['demo'],'reuniao-exemplo.wav',{type:'audio/wav'}));
+  document.querySelector('#saveBtn .btn-label').textContent='Preparar download';
+}
+document.querySelector('.drop-zone').innerHTML='<strong>Nota de voz de exemplo</strong><p>Revise a transcrição simulada e baixe o texto. Nenhum áudio será enviado.</p>';
+document.querySelector('#recordBtn').hidden=true;
+document.querySelector('#clearBtn').hidden=true;
+document.querySelector('#driveLink').textContent='Baixar texto';
+document.querySelector('.success-title').textContent='Texto pronto!';
+document.querySelector('#newBtn').textContent='Repetir demonstração';
+document.querySelector('#newBtn').addEventListener('click',example);
+example();
+</script></body>
+</html>
