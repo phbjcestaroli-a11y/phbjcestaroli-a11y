@@ -4,14 +4,16 @@
 
 Construo ferramentas para quem precisa acompanhar entregas, comparar fornecedores ou organizar informações. Trabalho com React e TypeScript na interface, Node.js e Python nas APIs e Playwright em fluxos que dependem do navegador.
 
+[**Abrir o portfólio interativo →**](https://phbjcestaroli-a11y.github.io/phbjcestaroli-a11y/)
+
 ## Projetos
 
 | Projeto | O que experimentar | Tecnologias |
 | --- | --- | --- |
-| [Painel de entregas](https://github.com/phbjcestaroli-a11y/pllugo-automacoes-portfolio) | Acompanhe a execução e exporte um relatório CSV | React, Express, Playwright, SSE |
-| [Pesquisa de fornecedores](https://github.com/phbjcestaroli-a11y/industrial-supplier-finder) | Compare preços e disponibilidade de produtos | JavaScript, Node.js, Python, Supabase |
-| [Mapa de São Luís](https://github.com/phbjcestaroli-a11y/geolocalizacao-igreja) | Selecione um bairro e localize moradores fictícios | Next.js, TypeScript, Leaflet, Prisma |
-| [Audio Drive](https://github.com/phbjcestaroli-a11y/AUDIO-DRIVE) | Edite uma transcrição e baixe o texto revisado | FastAPI, Whisper, Google Drive |
+| [Pllugo · Painel de entregas](https://github.com/phbjcestaroli-a11y/pllugo-automacoes-portfolio) | **Em desenvolvimento** · [Simular relatório CSV](https://phbjcestaroli-a11y.github.io/phbjcestaroli-a11y/entregas/) | React, Express, Playwright, SSE |
+| [Carbo Clear · Pesquisa de fornecedores](https://github.com/phbjcestaroli-a11y/industrial-supplier-finder) | **Em desenvolvimento** · [Comparar ofertas](https://phbjcestaroli-a11y.github.io/phbjcestaroli-a11y/compras/) | JavaScript, Node.js, Python, Supabase |
+| [Mapa de São Luís](https://github.com/phbjcestaroli-a11y/geolocalizacao-igreja) | [Explorar 20 moradores fictícios por bairro](https://phbjcestaroli-a11y.github.io/phbjcestaroli-a11y/mapa/) | Next.js, TypeScript, Leaflet, Prisma |
+| [Audio Drive](https://github.com/phbjcestaroli-a11y/AUDIO-DRIVE) | [Revisar e baixar uma transcrição](https://phbjcestaroli-a11y.github.io/phbjcestaroli-a11y/audio/) | FastAPI, Whisper, Google Drive |
 
 Os exemplos usam dados fictícios. As integrações com contas, serviços pagos e sistemas de terceiros são simuladas nas demonstrações.
 
